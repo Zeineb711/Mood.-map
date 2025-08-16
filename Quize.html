@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apprendre Python - Quiz Progressif (200 questions)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #282c34, #3b3f47);
+      color: #fff;
+      margin: 0; padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+    h1 {
+      text-align: center;
+      color: #61dafb;
+      margin-bottom: 20px;
+    }
+    .question {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+    .options {
+      list-style: none;
+      padding: 0;
+    }
+    .options li {
+      margin-bottom: 15px;
+    }
+    label {
+      cursor: pointer;
+    }
+    input[type="radio"] {
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    button {
+      background-color: #61dafb;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .feedback {
+      margin-top: 15px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✨ Apprendre Python - Quiz Progressif (200 questions) ✨</h1>
+    <div id="quiz-container"></div>
+  </div>
+
+<script>
+const quizData = [
+  { question: "Niveau 1 : Quelle est la bonne façon de déclarer une variable en Python ?", options: ["var x = 5", "x = 5", "int x = 5", "declare x = 5"], answer: 1 },
+  { question: "Niveau 2 : Que fait cette ligne de code ?\nprint(3 + 4 * 2)", options: ["14", "11", "10", "Erreur"], answer: 1 },
+  { question: "Niveau 3 : Que retourne cette condition ?\nif 10 > 5:\n    print('Oui')\nelse:\n    print('Non')", options: ["'Non'", "'Oui'", "Erreur de syntaxe", "Rien"], answer: 1 },
+  { question: "Niveau 4 : Quel est le résultat de cette boucle ?\nfor i in range(3):\n    print(i)", options: ["0 1 2", "1 2 3", "3 2 1", "Erreur"], answer: 0 },
+  { question: "Niveau 5 : Comment définir une fonction en Python ?", options: ["function greet():", "def greet():", "fun greet()", "define greet():"], answer: 1 },
+  { question: "Niveau 6 : Comment ajouter un élément à une liste appelée fruits ?", options: ["fruits.add('pomme')", "fruits.append('pomme')", "fruits.insert('pomme')", "fruits.push('pomme')"], answer: 1 },
+  { question: "Niveau 7 : Que fait cette ligne ?\nprint(len('Python'))", options: ["6", "5", "Erreur", "7"], answer: 0 },
+  { question: "Niveau 8 : Quelle syntaxe est correcte pour un dictionnaire en Python ?", options: ["d = {'nom': 'Ali', 'âge': 25}", "d = ['nom' => 'Ali', 'âge' => 25]", "d = (nom: 'Ali', âge: 25)", "d = {'nom' => 'Ali', 'âge' => 25}"], answer: 0 },
+  { question: "Niveau 9 : Que fait la fonction range(5) ?", options: ["Crée une liste [0,1,2,3,4]", "Crée une liste [1,2,3,4,5]", "Crée une liste [0,1,2,3,4,5]", "Erreur"], answer: 0 },
+  { question: "Niveau 10 : Comment gérer une exception en Python ?", options: ["try: ... except: ...", "catch ...", "error ...", "handle ..."], answer: 0 },
+  { question: "Niveau 11 : Quelle est la sortie de ce code ?\nprint(''.join(['P', 'y', 't', 'h', 'o', 'n']))", options: ["Python", "P y t h o n", "['P', 'y', 't', 'h', 'o', 'n']", "Erreur"], answer: 0 },
+  { question: "Niveau 12 : Que fait le mot-clé 'pass' en Python ?", options: ["Ignore un bloc de code", "Arrête la boucle", "Déclare une variable", "Crée une fonction"], answer: 0 },
+  { question: "Niveau 13 : Quel est le résultat de :\nprint(type(3.14))", options: ["<class 'float'>", "<class 'int'>", "<class 'str'>", "<class 'double'>"], answer: 0 },
+  { question: "Niveau 14 : Comment déclarer une classe en Python ?", options: ["class MonObjet:", "def MonObjet:", "object MonObjet:", "new MonObjet()"], answer: 0 },
+  { question: "Niveau 15 : Quel mot-clé utilise-t-on pour hériter d'une classe ?", options: ["inherits", "extends", "super", "class MonClasse(Base):"], answer: 3 },
+  { question: "Niveau 16 : Que fait cette expression ?\n[ x*x for x in range(5) ]", options: ["[0,1,4,9,16]", "[1,4,9,16,25]", "Erreur", "[0,1,2,3,4]"], answer: 0 },
+  { question: "Niveau 17 : Comment ouvrir un fichier en lecture ?", options: ["open('fichier.txt', 'r')", "open('fichier.txt', 'w')", "open('fichier.txt', 'a')", "read('fichier.txt')"], answer: 0 },
+  { question: "Niveau 18 : Quel module standard sert à générer des nombres aléatoires ?", options: ["random", "math", "sys", "os"], answer: 0 },
+  { question: "Niveau 19 : Que signifie '__init__' dans une classe Python ?", options: ["Constructeur", "Méthode privée", "Attribut statique", "Méthode magique pour addition"], answer: 0 },
+  { question: "Niveau 20 : Quelle est la syntaxe correcte pour un décorateur en Python ?", options: ["@decorateur", "#decorateur", "$decorateur", "%decorateur"], answer: 0 },
+  { question: "Niveau 21 : Quelle est la différence entre une liste et un tuple en Python ?", options: ["Les listes sont immuables", "Les tuples sont immuables", "Les listes sont plus rapides", "Aucune différence"], answer: 1 },
+  { question: "Niveau 22 : Quel est le résultat de :\nprint(bool(''))", options: ["True", "False", "Erreur", "None"], answer: 1 },
+  { question: "Niveau 23 : Que fait la méthode 'strip()' sur une chaîne ?", options: ["Supprime les espaces en début et fin", "Supprime tous les espaces", "Convertit en majuscules", "Remplace les caractères"], answer: 0 },
+  { question: "Niveau 24 : Quelle est la sortie ?\nprint(5 // 2)", options: ["2", "2.5", "3", "Erreur"], answer: 0 },
+  { question: "Niveau 25 : Comment concaténer deux chaînes str1 et str2 ?", options: ["str1 + str2", "str1.append(str2)", "concat(str1, str2)", "str1 & str2"], answer: 0 },
+  { question: "Niveau 26 : Que fait la fonction 'enumerate()' ?", options: ["Compte les éléments d'une liste", "Itère avec index et valeur", "Trie une liste", "Supprime les doublons"], answer: 1 },
+  { question: "Niveau 27 : Quelle est la sortie ?\nprint(list(range(2, 7)))", options: ["[2, 3, 4, 5, 6]", "[2, 3, 4, 5, 6, 7]", "[1, 2, 3, 4, 5, 6]", "Erreur"], answer: 0 },
+  { question: "Niveau 28 : Quel type de données représente True et False ?", options: ["int", "bool", "str", "float"], answer: 1 },
+  { question: "Niveau 29 : Quelle est la syntaxe correcte d'un commentaire sur une ligne ?", options: ["# commentaire", "// commentaire", "/* commentaire */", "-- commentaire"], answer: 0 },
+  { question: "Niveau 30 : Que fait 'import math' ?", options: ["Importe la bibliothèque mathématique", "Crée une variable math", "Exécute un calcul", "Rien"], answer: 0 },
+  { question: "Niveau 31 : Quel est le résultat ?\nprint(2 ** 3)", options: ["8", "6", "9", "Erreur"], answer: 0 },
+  { question: "Niveau 32 : Quelle fonction permet d'obtenir un nombre aléatoire entre 0 et 1 ?", options: ["random.random()", "math.rand()", "randint(0,1)", "random.randint()"], answer: 0 },
+  { question: "Niveau 33 : Que fait 'len()' quand elle est appliquée à une liste ?", options: ["Retourne le nombre d'éléments", "Retourne la taille mémoire", "Retourne la dernière valeur", "Erreur"], answer: 0 },
+  { question: "Niveau 34 : Quelle est la différence entre '==' et '=' ?", options: ["'==' compare, '=' assigne", "'==' assigne, '=' compare", "Les deux sont identiques", "Erreur"], answer: 0 },
+  { question: "Niveau 35 : Quelle est la syntaxe correcte pour une boucle while ?", options: ["while condition:", "while (condition)", "while condition {}", "while condition then"], answer: 0 },
+  { question: "Niveau 36 : Que fait 'break' dans une boucle ?", options: ["Interrompt la boucle", "Ignore une itération", "Continue la boucle", "Rien"], answer: 0 },
+  { question: "Niveau 37 : Que fait 'continue' dans une boucle ?", options: ["Passe à l'itération suivante", "Interrompt la boucle", "Sort de la fonction", "Rien"], answer: 0 },
+  { question: "Niveau 38 : Quel est le résultat de :\nprint(type([]))", options: ["<class 'list'>", "<class 'tuple'>", "<class 'dict'>", "<class 'set'>"], answer: 0 },
+  { question: "Niveau 39 : Comment écrire un commentaire multi-lignes ?", options: ["''' commentaire '''", "# commentaire", "// commentaire", "<!-- commentaire -->"], answer: 0 },
+  { question: "Niveau 40 : Que fait la méthode 'keys()' d'un dictionnaire ?", options: ["Retourne les clés", "Retourne les valeurs", "Retourne les items", "Supprime les clés"], answer: 0 },
+  { question: "Niveau 41 : Que fait la méthode 'values()' d'un dictionnaire ?", options: ["Retourne les valeurs", "Retourne les clés", "Retourne les items", "Supprime les valeurs"], answer: 0 },
+  { question: "Niveau 42 : Quel mot-clé crée une variable globale dans une fonction ?", options: ["global", "local", "nonlocal", "static"], answer: 0 },
+  { question: "Niveau 43 : Que fait la méthode 'append()' ?", options: ["Ajoute un élément à une liste", "Supprime un élément", "Trie une liste", "Copie une liste"], answer: 0 },
+  { question: "Niveau 44 : Quelle est la différence entre 'is' et '==' ?", options: ["'is' compare l'identité, '==' compare la valeur", "'is' compare la valeur, '==' l'identité", "Les deux sont identiques", "Erreur"], answer: 0 },
+  { question: "Niveau 45 : Quel est le type d'un set ?", options: ["set", "list", "dict", "tuple"], answer: 0 },
+  { question: "Niveau 46 : Que fait la méthode 'pop()' sur une liste ?", options: ["Supprime et retourne le dernier élément", "Ajoute un élément", "Trie la liste", "Copie la liste"], answer: 0 },
+  { question: "Niveau 47 : Que signifie 'lambda' ?", options: ["Fonction anonyme", "Boucle", "Classe", "Variable"], answer: 0 },
+  { question: "Niveau 48 : Quelle est la syntaxe correcte pour définir un générateur ?", options: ["def gen(): yield 1", "def gen(): return 1", "def gen(): yield", "def gen(): pass"], answer: 0 },
+  { question: "Niveau 49 : Que fait 'yield' ?", options: ["Retourne un générateur", "Retourne une liste", "Arrête la fonction", "Lance une exception"], answer: 0 },
+  { question: "Niveau 50 : Comment lit-on un fichier ligne par ligne ?", options: ["for line in open('file.txt'):", "readline('file.txt')", "open('file.txt').read()", "file.readLines()"], answer: 0 }
+];
+
+// Variables globales
+let currentLevel = 0;
+
+function loadQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+
+  if (currentLevel >= quizData.length) {
+    container.innerHTML = `<h2>🎉 Félicitations! Vous avez terminé tous les niveaux.</h2>`;
+    return;
+  }
+
+  const currentQuiz = quizData[currentLevel];
+
+  const questionElem = document.createElement('div');
+  questionElem.classList.add('question');
+  questionElem.textContent = currentQuiz.question;
+
+  const optionsElem = document.createElement('ul');
+  optionsElem.classList.add('options');
+
+  currentQuiz.options.forEach((option, index) => {
+    const li = document.createElement('li');
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+
+    input.type = 'radio';
+    input.name = 'option';
+    input.value = index;
+    input.id = 'option' + index;
+
+    label.htmlFor = input.id;
+    label.textContent = option;
+
+    li.appendChild(input);
+    li.appendChild(label);
+    optionsElem.appendChild(li);
+  });
+
+  const btnCheck = document.createElement('button');
+  btnCheck.textContent = 'Vérifier';
+  btnCheck.onclick = checkAnswer;
+
+  const btnNext = document.createElement('button');
+  btnNext.textContent = 'Niveau suivant';
+  btnNext.classList.add('hidden');
+  btnNext.onclick = () => {
+    currentLevel++;
+    loadQuiz();
+  };
+
+  const feedback = document.createElement('div');
+  feedback.classList.add('feedback');
+
+  container.appendChild(questionElem);
+  container.appendChild(optionsElem);
+  container.appendChild(btnCheck);
+  container.appendChild(btnNext);
+  container.appendChild(feedback);
+}
+
+function checkAnswer() {
+  const options = document.getElementsByName('option');
+  let selected = -1;
+  for (let opt of options) {
+    if (opt.checked) {
+      selected = parseInt(opt.value);
+      break;
+    }
+  }
+
+  const feedback = document.querySelector('.feedback');
+  const btnCheck = document.querySelector('button:nth-of-type(1)');
+  const btnNext = document.querySelector('button:nth-of-type(2)');
+
+  if (selected === -1) {
+    feedback.textContent = "Veuillez sélectionner une réponse.";
+    feedback.style.color = 'yellow';
+    return;
+  }
+
+  if (selected === quizData[currentLevel].answer) {
+    feedback.textContent = "✅ Correct!";
+    feedback.style.color = 'limegreen';
+    btnCheck.disabled = true;
+    btnNext.classList.remove('hidden');
+  } else {
+    feedback.textContent = "❌ Incorrect, essayez encore.";
+    feedback.style.color = 'red';
+  }
+}
+
+// Chargement initial
+loadQuiz();
+</script>
+</body>
+</html>
+[
+  { question: "Niveau 51 : Que fait la méthode 'split()' sur une chaîne ?", options: ["Sépare une chaîne en liste", "Concatène deux chaînes", "Supprime les espaces", "Convertit en majuscules"], answer: 0 },
+  { question: "Niveau 52 : Quelle est la sortie ?\nprint(10 % 3)", options: ["1", "3", "0", "Erreur"], answer: 0 },
+  { question: "Niveau 53 : Que signifie PEP en Python ?", options: ["Python Enhancement Proposal", "Python Easy Programming", "Programming Efficiently Python", "Proposal for Python"], answer: 0 },
+  { question: "Niveau 54 : Quelle fonction permet de convertir en entier ?", options: ["int()", "float()", "str()", "bool()"], answer: 0 },
+  { question: "Niveau 55 : Comment vérifier si un élément est dans une liste ?", options: ["in", "has", "contains", "include"], answer: 0 },
+  { question: "Niveau 56 : Que fait la méthode 'format()' ?", options: ["Formate une chaîne", "Crée une fonction", "Lit un fichier", "Trie une liste"], answer: 0 },
+  { question: "Niveau 57 : Quelle est la différence entre list() et [] ?", options: ["list() crée une liste vide", "[] crée un tuple", "list() crée un dictionnaire", "Aucune différence"], answer: 0 },
+  { question: "Niveau 58 : Quelle est la syntaxe correcte pour un set ?", options: ["{1, 2, 3}", "[1, 2, 3]", "(1, 2, 3)", "<1, 2, 3>"], answer: 0 },
+  { question: "Niveau 59 : Que fait la méthode 'update()' sur un dictionnaire ?", options: ["Ajoute ou met à jour des clés", "Supprime des clés", "Crée un nouveau dictionnaire", "Vide le dictionnaire"], answer: 0 },
+  { question: "Niveau 60 : Quelle est la sortie ?\nprint(bool(0))", options: ["False", "True", "0", "Erreur"], answer: 0 },
+  { question: "Niveau 61 : Quelle est la sortie ?\nprint( 'abc'.upper() )", options: ["ABC", "abc", "Erreur", "Abc"], answer: 0 },
+  { question: "Niveau 62 : Que fait la fonction 'zip()' ?", options: ["Combine plusieurs listes", "Trie une liste", "Inverse une liste", "Compresse une liste"], answer: 0 },
+  { question: "Niveau 63 : Quelle est la différence entre 'del' et 'remove()' ?", options: ["del supprime par index, remove par valeur", "del supprime par valeur, remove par index", "Les deux font pareil", "Aucune différence"], answer: 0 },
+  { question: "Niveau 64 : Que fait 'repr()' ?", options: ["Retourne une représentation officielle d'un objet", "Convertit en chaîne simple", "Affiche l'objet", "Rien"], answer: 0 },
+  { question: "Niveau 65 : Quelle est la sortie ?\nprint(bool(None))", options: ["False", "True", "None", "Erreur"], answer: 0 },
+  { question: "Niveau 66 : Que fait la fonction 'map()' ?", options: ["Applique une fonction à tous les éléments d'un itérable", "Trie un itérable", "Filtre un itérable", "Compte les éléments"], answer: 0 },
+  { question: "Niveau 67 : Quelle est la différence entre 'filter()' et 'map()' ?", options: ["filter() filtre, map() transforme", "filter() transforme, map() filtre", "Les deux font pareil", "Aucune différence"], answer: 0 },
+  { question: "Niveau 68 : Quelle est la sortie ?\nprint(list(map(lambda x: x*2, [1,2,3])))", options: ["[2, 4, 6]", "[1, 2, 3]", "[1, 4, 9]", "Erreur"], answer: 0 },
+  { question: "Niveau 69 : Comment déclarer une variable constante en Python ?", options: ["En majuscules", "Avec le mot-clé const", "Avec static", "Avec final"], answer: 0 },
+  { question: "Niveau 70 : Quel est le rôle de 'self' dans une méthode ?", options: ["Référence l'instance actuelle", "Référence la classe", "Variable locale", "Mot-clé réservé"], answer: 0 },
+  { question: "Niveau 71 : Quelle est la sortie ?\nprint(type(lambda x: x))", options: ["<class 'function'>", "<class 'lambda'>", "<class 'object'>", "<class 'method'>"], answer: 0 },
+  { question: "Niveau 72 : Que fait la méthode 'startswith()' ?", options: ["Vérifie le début d'une chaîne", "Vérifie la fin", "Cherche un mot", "Remplace une partie"], answer: 0 },
+  { question: "Niveau 73 : Comment écrire un décorateur simple ?", options: ["@mon_decorateur", "#mon_decorateur", "decorator mon_decorateur", "def mon_decorateur"], answer: 0 },
+  { question: "Niveau 74 : Que fait la méthode 'join()' ?", options: ["Concatène une liste de chaînes", "Divise une chaîne", "Remplace une partie", "Supprime des espaces"], answer: 0 },
+  { question: "Niveau 75 : Que fait la fonction 'open()' avec le mode 'a' ?", options: ["Ajoute du contenu à la fin", "Lit un fichier", "Efface le contenu", "Crée un fichier"], answer: 0 },
+  { question: "Niveau 76 : Quelle est la sortie ?\nprint(3 > 2 and 2 > 1)", options: ["True", "False", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 77 : Que fait 'nonlocal' ?", options: ["Accède à une variable dans la portée englobante", "Crée une variable locale", "Crée une variable globale", "Supprime une variable"], answer: 0 },
+  { question: "Niveau 78 : Comment créer une exception personnalisée ?", options: ["class MonErreur(Exception): pass", "def MonErreur(): pass", "raise MonErreur", "exception MonErreur"], answer: 0 },
+  { question: "Niveau 79 : Quelle est la sortie ?\nprint([i for i in range(3)])", options: ["[0, 1, 2]", "[1, 2, 3]", "[0, 1, 2, 3]", "Erreur"], answer: 0 },
+  { question: "Niveau 80 : Que fait la méthode 'copy()' d'une liste ?", options: ["Retourne une copie superficielle", "Supprime la liste", "Trie la liste", "Copie profonde"], answer: 0 },
+  { question: "Niveau 81 : Quelle est la différence entre shallow copy et deep copy ?", options: ["Shallow copie les références, deep copie récursivement", "Les deux sont identiques", "Shallow copie récursivement", "Deep copie seulement les primitives"], answer: 0 },
+  { question: "Niveau 82 : Que fait la fonction 'repr()' ?", options: ["Retourne la représentation officielle d’un objet", "Convertit en chaîne simple", "Affiche l’objet", "Rien"], answer: 0 },
+  { question: "Niveau 83 : Comment vérifier le type d'une variable ?", options: ["type(var)", "class(var)", "typeof(var)", "var.type"], answer: 0 },
+  { question: "Niveau 84 : Que fait 'assert' ?", options: ["Vérifie une condition et lance une erreur sinon", "Ignore une condition", "Crée une variable", "Arrête un programme"], answer: 0 },
+  { question: "Niveau 85 : Quelle est la sortie ?\nprint(list(reversed([1,2,3])))", options: ["[3, 2, 1]", "[1, 2, 3]", "[1, 3, 2]", "Erreur"], answer: 0 },
+  { question: "Niveau 86 : Que fait la fonction 'sorted()' ?", options: ["Retourne une liste triée", "Trie en place", "Supprime les doublons", "Inverse la liste"], answer: 0 },
+  { question: "Niveau 87 : Comment gérer plusieurs exceptions ?", options: ["except (TypeError, ValueError):", "except TypeError and ValueError:", "except TypeError | ValueError:", "except TypeError, ValueError:"], answer: 0 },
+  { question: "Niveau 88 : Que fait la fonction 'help()' ?", options: ["Affiche la documentation", "Exécute du code", "Supprime une fonction", "Crée une fonction"], answer: 0 },
+  { question: "Niveau 89 : Que fait la fonction 'id()' ?", options: ["Retourne l'identifiant unique d'un objet", "Crée un ID", "Supprime un objet", "Copie un objet"], answer: 0 },
+  { question: "Niveau 90 : Que fait la méthode 'rstrip()' ?", options: ["Supprime les espaces à droite", "Supprime les espaces à gauche", "Supprime tous les espaces", "Convertit en majuscules"], answer: 0 },
+  { question: "Niveau 91 : Quelle est la syntaxe pour une expression conditionnelle ?", options: ["a if condition else b", "if a else b", "condition ? a : b", "a then b else c"], answer: 0 },
+  { question: "Niveau 92 : Que fait la méthode 'capitalize()' ?", options: ["Met la première lettre en majuscule", "Met toute la chaîne en majuscule", "Supprime les espaces", "Inverse la chaîne"], answer: 0 },
+  { question: "Niveau 93 : Quelle est la sortie ?\nprint(bool([]))", options: ["False", "True", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 94 : Quel module permet d'utiliser des expressions régulières ?", options: ["re", "regex", "regexp", "pyregex"], answer: 0 },
+  { question: "Niveau 95 : Que fait la méthode 'get()' sur un dictionnaire ?", options: ["Retourne la valeur associée à une clé", "Supprime une clé", "Retourne les clés", "Crée un dictionnaire"], answer: 0 },
+  { question: "Niveau 96 : Que fait la méthode 'setdefault()' ?", options: ["Retourne la valeur d'une clé ou la crée", "Supprime une clé", "Trie un dictionnaire", "Vide un dictionnaire"], answer: 0 },
+  { question: "Niveau 97 : Quelle est la sortie ?\nprint(bool({}))", options: ["False", "True", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 98 : Quel mot-clé sert à définir une fonction anonyme ?", options: ["lambda", "def", "fun", "anon"], answer: 0 },
+  { question: "Niveau 99 : Quelle est la différence entre 'args' et 'kwargs' ?", options: ["args sont des tuples, kwargs sont des dictionnaires", "args sont des dictionnaires, kwargs sont des tuples", "Les deux sont des listes", "Aucune différence"], answer: 0 },
+  { question: "Niveau 100 : Comment gérer les arguments variables dans une fonction ?", options: ["def f(*args, **kwargs):", "def f(args, kwargs):", "def f(...):", "def f(varargs):"], answer: 0 }
+]
+[
+  { question: "Niveau 101 : Que fait la méthode 'isnumeric()' ?", options: ["Vérifie si une chaîne est composée uniquement de chiffres", "Convertit une chaîne en nombre", "Supprime les chiffres d'une chaîne", "Trie une chaîne"], answer: 0 },
+  { question: "Niveau 102 : Que fait l'instruction 'with open(...) as f:' ?", options: ["Gère automatiquement la fermeture du fichier", "Ouvre un fichier en mode lecture seule", "Crée un nouveau fichier", "Supprime un fichier"], answer: 0 },
+  { question: "Niveau 103 : Quelle est la sortie ?\nprint(sum([1, 2, 3]))", options: ["6", "5", "3", "Erreur"], answer: 0 },
+  { question: "Niveau 104 : Quelle est la différence entre 'is' et '==' ?", options: ["'is' compare les identités, '==' les valeurs", "'is' compare les valeurs, '==' les identités", "Les deux sont identiques", "Aucune différence"], answer: 0 },
+  { question: "Niveau 105 : Comment définir une méthode statique dans une classe ?", options: ["@staticmethod", "@static", "static", "def staticmethod()"], answer: 0 },
+  { question: "Niveau 106 : Que fait la fonction 'filter()' ?", options: ["Filtre les éléments d'un itérable", "Transforme les éléments d'un itérable", "Compte les éléments", "Trie un itérable"], answer: 0 },
+  { question: "Niveau 107 : Quelle est la sortie ?\nprint(bool('False'))", options: ["True", "False", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 108 : Quel module permet de manipuler les dates ?", options: ["datetime", "time", "calendar", "dateutil"], answer: 0 },
+  { question: "Niveau 109 : Que fait la méthode 'replace()' ?", options: ["Remplace une sous-chaîne", "Supprime une sous-chaîne", "Ajoute une sous-chaîne", "Concatène des chaînes"], answer: 0 },
+  { question: "Niveau 110 : Que fait la fonction 'all()' ?", options: ["Vérifie que tous les éléments sont vrais", "Vérifie qu'au moins un élément est vrai", "Compte les éléments vrais", "Trie les éléments"], answer: 0 },
+  { question: "Niveau 111 : Que fait la fonction 'any()' ?", options: ["Vérifie qu'au moins un élément est vrai", "Vérifie que tous les éléments sont vrais", "Compte les éléments vrais", "Trie les éléments"], answer: 0 },
+  { question: "Niveau 112 : Quelle est la sortie ?\nprint(type(None))", options: ["<class 'NoneType'>", "<class 'null'>", "<class 'None'>", "Erreur"], answer: 0 },
+  { question: "Niveau 113 : Quelle est la différence entre 'yield' et 'return' ?", options: ["yield produit un générateur, return renvoie une valeur", "yield renvoie une valeur, return produit un générateur", "Les deux sont identiques", "Aucune différence"], answer: 0 },
+  { question: "Niveau 114 : Que fait la méthode 'count()' ?", options: ["Compte les occurrences d'un élément", "Supprime un élément", "Ajoute un élément", "Trie la liste"], answer: 0 },
+  { question: "Niveau 115 : Quel est le résultat de :\nprint([1,2,3] + [4,5])", options: ["[1, 2, 3, 4, 5]", "[5, 7, 8]", "Erreur", "[1, 2, 3][4, 5]"], answer: 0 },
+  { question: "Niveau 116 : Que fait la méthode 'extend()' ?", options: ["Ajoute plusieurs éléments à une liste", "Ajoute un élément", "Supprime un élément", "Trie une liste"], answer: 0 },
+  { question: "Niveau 117 : Quelle est la sortie ?\nprint(bool('0'))", options: ["True", "False", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 118 : Comment déclarer une variable de classe ?", options: ["Directement dans la classe", "Dans __init__", "Avec self", "Avec global"], answer: 0 },
+  { question: "Niveau 119 : Que fait la méthode 'isdigit()' ?", options: ["Vérifie si une chaîne est composée uniquement de chiffres", "Convertit une chaîne en nombre", "Supprime les chiffres d'une chaîne", "Trie une chaîne"], answer: 0 },
+  { question: "Niveau 120 : Quel est l'intérêt des annotations de type ?", options: ["Aide à la documentation et à l’analyse statique", "Change le comportement du code", "Est obligatoire en Python", "Rien"], answer: 0 },
+  { question: "Niveau 121 : Quelle est la syntaxe correcte pour un générateur par compréhension ?", options: ["(x for x in range(5))", "[x for x in range(5)]", "{x for x in range(5)}", "<x for x in range(5)>"], answer: 0 },
+  { question: "Niveau 122 : Que fait la méthode 'pop()' sur un dictionnaire ?", options: ["Supprime et retourne une clé", "Ajoute une clé", "Trie le dictionnaire", "Copie le dictionnaire"], answer: 0 },
+  { question: "Niveau 123 : Quelle est la différence entre 'raise' et 'assert' ?", options: ["raise lance une exception, assert vérifie une condition", "Les deux lancent une exception", "raise vérifie une condition", "Aucune différence"], answer: 0 },
+  { question: "Niveau 124 : Que fait la méthode 'clear()' sur une liste ?", options: ["Vide la liste", "Supprime la liste", "Trie la liste", "Copie la liste"], answer: 0 },
+  { question: "Niveau 125 : Quelle est la sortie ?\nprint(type({}))", options: ["<class 'dict'>", "<class 'set'>", "<class 'list'>", "<class 'tuple'>"], answer: 0 },
+  { question: "Niveau 126 : Que fait la fonction 'repr()' ?", options: ["Retourne la représentation officielle d’un objet", "Convertit en chaîne simple", "Affiche l’objet", "Rien"], answer: 0 },
+  { question: "Niveau 127 : Quel mot-clé sert à créer une coroutine ?", options: ["async", "await", "yield", "def"], answer: 0 },
+  { question: "Niveau 128 : Quelle est la différence entre 'await' et 'yield' ?", options: ["await attend une coroutine, yield produit un générateur", "Les deux sont identiques", "yield attend une coroutine", "Aucune différence"], answer: 0 },
+  { question: "Niveau 129 : Que fait la méthode 'add()' sur un set ?", options: ["Ajoute un élément", "Supprime un élément", "Trie un set", "Vide un set"], answer: 0 },
+  { question: "Niveau 130 : Que fait la méthode 'discard()' sur un set ?", options: ["Supprime un élément sans erreur si absent", "Supprime un élément avec erreur si absent", "Ajoute un élément", "Vide un set"], answer: 0 },
+  { question: "Niveau 131 : Quelle est la sortie ?\nprint([i*i for i in range(3)])", options: ["[0, 1, 4]", "[1, 4, 9]", "[0, 1, 2]", "Erreur"], answer: 0 },
+  { question: "Niveau 132 : Quelle est la syntaxe pour une expression lambda ?", options: ["lambda x: x + 1", "def lambda(x): return x + 1", "fun lambda(x): x + 1", "lambda (x) => x + 1"], answer: 0 },
+  { question: "Niveau 133 : Que fait la fonction 'globals()' ?", options: ["Retourne un dictionnaire des variables globales", "Retourne les variables locales", "Retourne les fonctions", "Rien"], answer: 0 },
+  { question: "Niveau 134 : Quelle est la sortie ?\nprint(type((1, 2)))", options: ["<class 'tuple'>", "<class 'list'>", "<class 'dict'>", "<class 'set'>"], answer: 0 },
+  { question: "Niveau 135 : Quelle est la sortie ?\nprint(bool({1,2,3}))", options: ["True", "False", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 136 : Que fait la méthode 'format_map()' ?", options: ["Formate une chaîne avec un mapping", "Formate une liste", "Formate un dictionnaire", "Supprime une clé"], answer: 0 },
+  { question: "Niveau 137 : Quelle est la différence entre une fonction et une méthode ?", options: ["Une méthode est liée à un objet", "Les deux sont identiques", "Une fonction est toujours globale", "Une méthode est toujours statique"], answer: 0 },
+  { question: "Niveau 138 : Que fait la fonction 'frozenset()' ?", options: ["Crée un set immuable", "Crée un set vide", "Trie un set", "Vide un set"], answer: 0 },
+  { question: "Niveau 139 : Quelle est la syntaxe correcte pour une liste en compréhension ?", options: ["[x*2 for x in range(5)]", "(x*2 for x in range(5))", "{x*2 for x in range(5)}", "<x*2 for x in range(5)>"], answer: 0 },
+  { question: "Niveau 140 : Que fait la méthode 'reverse()' sur une liste ?", options: ["Inverse la liste en place", "Retourne une nouvelle liste inversée", "Trie la liste", "Copie la liste"], answer: 0 },
+  { question: "Niveau 141 : Quelle est la différence entre 'isinstance()' et 'type()' ?", options: ["isinstance() vérifie l'héritage, type() vérifie le type exact", "Les deux sont identiques", "type() vérifie l'héritage", "Aucune différence"], answer: 0 },
+  { question: "Niveau 142 : Que fait la fonction 'compile()' ?", options: ["Compile du code source en code byte", "Exécute du code", "Supprime du code", "Crée du code"], answer: 0 },
+  { question: "Niveau 143 : Que fait la fonction 'eval()' ?", options: ["Évalue une expression Python", "Compile du code", "Supprime une expression", "Crée une expression"], answer: 0 },
+  { question: "Niveau 144 : Que fait la méthode 'format()' ?", options: ["Formate une chaîne avec des variables", "Concatène des chaînes", "Remplace une chaîne", "Supprime des espaces"], answer: 0 },
+  { question: "Niveau 145 : Que fait la fonction 'open()' avec le mode 'w' ?", options: ["Ouvre un fichier en écriture et écrase son contenu", "Ajoute du contenu", "Lit un fichier", "Crée un fichier sans écraser"], answer: 0 },
+  { question: "Niveau 146 : Que fait la fonction 'ord()' ?", options: ["Retourne le code ASCII d'un caractère", "Retourne un caractère à partir d'un code", "Convertit en entier", "Convertit en chaîne"], answer: 0 },
+  { question: "Niveau 147 : Que fait la fonction 'chr()' ?", options: ["Retourne un caractère à partir d'un code ASCII", "Retourne le code ASCII d'un caractère", "Convertit en entier", "Convertit en chaîne"], answer: 0 },
+  { question: "Niveau 148 : Que fait la méthode 'rstrip()' ?", options: ["Supprime les espaces à droite", "Supprime les espaces à gauche", "Supprime tous les espaces", "Convertit en majuscules"], answer: 0 },
+  { question: "Niveau 149 : Que fait la fonction 'zip()' ?", options: ["Combine plusieurs itérables en tuples", "Trie plusieurs listes", "Inverse plusieurs listes", "Compresse plusieurs listes"], answer: 0 },
+  { question: "Niveau 150 : Que fait la fonction 'globals()' ?", options: ["Retourne un dictionnaire des variables globales", "Retourne les variables locales", "Retourne les fonctions", "Rien"], answer: 0 }
+]
+[
+  { question: "Niveau 151 : Quel est le résultat de : print(type([]) is list)", options: ["True", "False", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 152 : Que fait la méthode 'startswith()' ?", options: ["Vérifie si une chaîne commence par un préfixe donné", "Vérifie si une chaîne se termine par un suffixe donné", "Remplace une partie de la chaîne", "Supprime les espaces"], answer: 0 },
+  { question: "Niveau 153 : Que fait la fonction 'hash()' ?", options: ["Retourne un hash (empreinte) immuable d'un objet", "Crée un dictionnaire", "Trie une liste", "Supprime un élément"], answer: 0 },
+  { question: "Niveau 154 : Quelle est la syntaxe correcte pour une fonction lambda ?", options: ["lambda x: x + 1", "def lambda(x): return x + 1", "fun lambda(x): x + 1", "lambda (x) => x + 1"], answer: 0 },
+  { question: "Niveau 155 : Quelle est la sortie de : print(list(range(2, 10, 3)))", options: ["[2, 5, 8]", "[2, 3, 4]", "[2, 6, 9]", "[3, 6, 9]"], answer: 0 },
+  { question: "Niveau 156 : Quelle est la différence entre 'break' et 'continue' ?", options: ["break interrompt la boucle, continue saute à l'itération suivante", "break saute une itération, continue interrompt la boucle", "Les deux interrompt la boucle", "Aucune différence"], answer: 0 },
+  { question: "Niveau 157 : Que fait la fonction 'repr()' ?", options: ["Retourne la représentation officielle d’un objet", "Convertit en chaîne simple", "Affiche l’objet", "Rien"], answer: 0 },
+  { question: "Niveau 158 : Que fait la méthode 'strip()' ?", options: ["Supprime les espaces en début et fin de chaîne", "Supprime les espaces à droite", "Supprime les espaces à gauche", "Convertit en majuscules"], answer: 0 },
+  { question: "Niveau 159 : Quelle est la différence entre 'list' et 'tuple' ?", options: ["list est mutable, tuple est immuable", "Les deux sont immuables", "Les deux sont mutables", "tuple est mutable, list est immuable"], answer: 0 },
+  { question: "Niveau 160 : Quelle est la sortie de : print(3 == 3.0)", options: ["True", "False", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 161 : Quel est le rôle du mot-clé 'global' ?", options: ["Permet de modifier une variable globale dans une fonction", "Crée une variable globale", "Crée une variable locale", "Supprime une variable"], answer: 0 },
+  { question: "Niveau 162 : Que fait la fonction 'isinstance()' ?", options: ["Vérifie si un objet est instance d'une classe", "Retourne le type d'un objet", "Crée une instance", "Supprime une instance"], answer: 0 },
+  { question: "Niveau 163 : Quelle est la sortie de : print(bool(''))", options: ["False", "True", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 164 : Que fait la méthode 'find()' ?", options: ["Retourne l'indice d'une sous-chaîne ou -1", "Remplace une sous-chaîne", "Supprime une sous-chaîne", "Concatène une chaîne"], answer: 0 },
+  { question: "Niveau 165 : Que fait la fonction 'len()' ?", options: ["Retourne la longueur d'un objet", "Compresse une chaîne", "Trie une liste", "Crée une liste"], answer: 0 },
+  { question: "Niveau 166 : Que fait la méthode 'append()' ?", options: ["Ajoute un élément à la fin d'une liste", "Supprime un élément", "Trie une liste", "Vide une liste"], answer: 0 },
+  { question: "Niveau 167 : Quelle est la sortie de : print(5 // 2)", options: ["2", "2.5", "3", "Erreur"], answer: 0 },
+  { question: "Niveau 168 : Que fait la méthode 'pop()' ?", options: ["Supprime et retourne le dernier élément d'une liste", "Ajoute un élément", "Trie une liste", "Vide une liste"], answer: 0 },
+  { question: "Niveau 169 : Que fait la méthode 'update()' sur un dictionnaire ?", options: ["Ajoute ou met à jour des paires clé-valeur", "Supprime une clé", "Trie un dictionnaire", "Vide un dictionnaire"], answer: 0 },
+  { question: "Niveau 170 : Quelle est la syntaxe correcte pour un commentaire multi-lignes ?", options: ["''' commentaire '''", "// commentaire", "/* commentaire */", "# commentaire"], answer: 0 },
+  { question: "Niveau 171 : Que fait la fonction 'open()' avec le mode 'r' ?", options: ["Ouvre un fichier en lecture seule", "Ouvre un fichier en écriture", "Crée un nouveau fichier", "Supprime un fichier"], answer: 0 },
+  { question: "Niveau 172 : Que fait la méthode 'isdigit()' ?", options: ["Vérifie si une chaîne est numérique", "Convertit une chaîne en entier", "Supprime les chiffres", "Trie une chaîne"], answer: 0 },
+  { question: "Niveau 173 : Quelle est la sortie de : print(2 ** 3)", options: ["8", "6", "9", "Erreur"], answer: 0 },
+  { question: "Niveau 174 : Que fait la fonction 'chr()' ?", options: ["Retourne un caractère à partir d'un code ASCII", "Retourne le code ASCII d'un caractère", "Convertit en entier", "Convertit en chaîne"], answer: 0 },
+  { question: "Niveau 175 : Quelle est la sortie de : print(ord('A'))", options: ["65", "97", "1", "Erreur"], answer: 0 },
+  { question: "Niveau 176 : Que fait la méthode 'rstrip()' ?", options: ["Supprime les espaces à droite d'une chaîne", "Supprime les espaces à gauche", "Supprime tous les espaces", "Convertit en majuscules"], answer: 0 },
+  { question: "Niveau 177 : Que fait la fonction 'enumerate()' ?", options: ["Retourne un itérateur avec des paires (index, valeur)", "Trie une liste", "Inverse une liste", "Compresse une liste"], answer: 0 },
+  { question: "Niveau 178 : Quelle est la sortie de : print(list(enumerate(['a','b','c'])))", options: ["[(0, 'a'), (1, 'b'), (2, 'c')]", "[('a', 0), ('b', 1), ('c', 2)]", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 179 : Que fait la méthode 'get()' sur un dictionnaire ?", options: ["Retourne la valeur associée à une clé ou None", "Supprime une clé", "Retourne les clés", "Crée un dictionnaire"], answer: 0 },
+  { question: "Niveau 180 : Que fait la méthode 'setdefault()' ?", options: ["Retourne la valeur d'une clé ou la crée si absente", "Supprime une clé", "Trie un dictionnaire", "Vide un dictionnaire"], answer: 0 },
+  { question: "Niveau 181 : Quelle est la sortie de : print(bool({}))", options: ["False", "True", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 182 : Quel mot-clé est utilisé pour gérer les exceptions ?", options: ["try", "catch", "except", "finally"], answer: 2 },
+  { question: "Niveau 183 : Que fait la clause 'finally' ?", options: ["S’exécute toujours après try/except", "S’exécute seulement en cas d’erreur", "Ignore les exceptions", "Arrête le programme"], answer: 0 },
+  { question: "Niveau 184 : Quelle est la sortie de : print(3 == '3')", options: ["False", "True", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 185 : Quelle est la différence entre 'list.append()' et 'list.extend()' ?", options: ["append ajoute un élément, extend ajoute une liste", "append ajoute une liste, extend ajoute un élément", "Les deux font pareil", "Aucune différence"], answer: 0 },
+  { question: "Niveau 186 : Que fait la fonction 'id()' ?", options: ["Retourne l’identifiant unique d’un objet", "Crée un ID", "Supprime un objet", "Copie un objet"], answer: 0 },
+  { question: "Niveau 187 : Quelle est la sortie de : print(isinstance(5, int))", options: ["True", "False", "Erreur", "None"], answer: 0 },
+  { question: "Niveau 188 : Que fait la fonction 'zip()' ?", options: ["Combine plusieurs itérables en tuples", "Trie plusieurs listes", "Inverse plusieurs listes", "Compresse plusieurs listes"], answer: 0 },
+  { question: "Niveau 189 : Que fait la méthode 'copy()' ?", options: ["Retourne une copie superficielle d’une liste", "Supprime la liste", "Trie la liste", "Vide la liste"], answer: 0 },
+  { question: "Niveau 190 : Que fait la méthode 'clear()' sur un dictionnaire ?", options: ["Vide le dictionnaire", "Supprime le dictionnaire", "Trie le dictionnaire", "Copie le dictionnaire"], answer: 0 },
+  { question: "Niveau 191 : Quel module permet d’utiliser des expressions régulières ?", options: ["re", "regex", "regexp", "pyregex"], answer: 0 },
+  { question: "Niveau 192 : Quelle est la syntaxe pour un générateur ?", options: ["(x for x in range(5))", "[x for x in range(5)]", "{x for x in range(5)}", "<x for x in range(5)>"], answer: 0 },
+  { question: "Niveau 193 : Que fait la fonction 'eval()' ?", options: ["Évalue une expression Python", "Compile du code", "Supprime une expression", "Crée une expression"], answer: 0 },
+  { question: "Niveau 194 : Quelle est la sortie de : print(type(eval('3 + 4')))", options: ["<class 'int'>", "<class 'str'>", "<class 'float'>", "Erreur"], answer: 0 },
+  { question: "Niveau 195 : Que fait la méthode 'format()' ?", options: ["Formate une chaîne avec des variables", "Concatène des chaînes", "Remplace une chaîne", "Supprime des espaces"], answer: 0 },
+  { question: "Niveau 196 : Quelle est la sortie de : print(5 // 2)", options: ["2", "2.5", "3", "Erreur"], answer: 0 },
+  { question: "Niveau 197 : Que fait la méthode 'startswith()' ?", options: ["Vérifie si une chaîne commence par un préfixe donné", "Vérifie si une chaîne se termine par un suffixe donné", "Remplace une partie de la chaîne", "Supprime les espaces"], answer: 0 },
+  { question: "Niveau 198 : Que fait la méthode 'endswith()' ?", options: ["Vérifie si une chaîne se termine par un suffixe donné", "Vérifie si une chaîne commence par un préfixe donné", "Remplace une partie de la chaîne", "Supprime les espaces"], answer: 0 },
+  { question: "Niveau 199 : Que fait la méthode 'isdigit()' ?", options: ["Vérifie si une chaîne est composée uniquement de chiffres", "Convertit une chaîne en nombre", "Supprime les chiffres d'une chaîne", "Trie une chaîne"], answer: 0 },
+  { question: "Niveau 200 : Quel est le rôle du mot-clé 'yield' ?", options: ["Produit un générateur", "Renvoie une valeur", "Arrête une fonction", "Crée une classe"], answer: 0 }
+]
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ma page</title>
+</head>
+<body>
+  <h1>Bonjour, bienvenue !</h1>
+</body>
+</html>
